@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ci4v18c1dr1hp"]
+
+[ext_resource type="Script" uid="uid://enemyhealthbarcs" path="res://Scripts/EnemyHealthBar.cs" id="1"]
+
+[node name="EnemyHealthBar" type="Node2D"]
+script = ExtResource("1")

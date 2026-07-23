@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwa0jxud3vs14"]
+
+[ext_resource type="Texture2D" uid="uid://bqtmg2wl4eqnj" path="res://Sprites/Dungeon Tile Set/Dungeon Tile Set/Dungeon Tile Set.png" id="1_38ogf"]
+[ext_resource type="Script" uid="uid://uq7kw41mmssk" path="res://Scripts/Door.cs" id="2_1afg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mw28t"]
+radius = 18.0
+height = 50.0
+
+[node name="Door" type="Area2D"]
+script = ExtResource("2_1afg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-160.00002, 39.000004)
+scale = Vector2(-1.6669492, 1.283014)
+texture = ExtResource("1_38ogf")
+offset = Vector2(-95.90361, -29.176472)
+region_enabled = true
+region_rect = Rect2(207.30429, 160.4914, 17.385803, 34.77159)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_mw28t")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 10
+custom_minimum_size = Vector2(200, 20)
+offset_left = -99.0
+offset_top = -52.0
+offset_right = 101.0
+offset_bottom = -29.0
+theme_override_font_sizes/font_size = 16
+text = "Presiona E para abrir"
+horizontal_alignment = 1

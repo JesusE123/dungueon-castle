@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cx33qwxr47wo4"]
+
+[ext_resource type="Texture2D" uid="uid://b3ugbrak2uk2c" path="res://Sprites/Pixel Potion Pack/Pixel Potion Pack - FINISHED/Big Vial/RED/Sprites/Big Vial - RED - 0004.png" id="1_4l8vr"]
+[ext_resource type="Script" uid="uid://bjx4a3qwd2d7b" path="res://Scripts/Potion.cs" id="2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nymo1"]
+radius = 7.0
+
+[node name="Potion" type="Area2D"]
+script = ExtResource("2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4.7683716e-07, 9.536743e-07)
+scale = Vector2(0.45454547, 0.3918919)
+texture = ExtResource("1_4l8vr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nymo1")

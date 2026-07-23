@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://yvaw2g3jsice"]
+
+[ext_resource type="Script" uid="uid://dlld0tbgqbeks" path="res://Scripts/HUD.cs" id="1"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+modulate = Color(0.22551727, 0.74538505, 0.2232537, 1)
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 216.0
+offset_bottom = 36.0
+max_value = 1.0
+value = 1.0
+show_percentage = false
