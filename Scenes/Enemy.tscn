@@ -112,6 +112,11 @@ animations = [{
 "name": &"attack",
 "speed": 5.0
 }, {
+"frames": [],
+"loop": true,
+"name": &"damage",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_27ry8")
@@ -183,8 +188,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mo1ky"]
-radius = 16.0
-height = 52.0
+radius = 8.0
+height = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
 radius = 1.0
@@ -194,12 +199,13 @@ script = ExtResource("2_1exfc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(7, 1.0000019)
+rotation = -0.004990934
 scale = Vector2(0.26562497, 0.3776042)
 sprite_frames = SubResource("SpriteFrames_1exfc")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1, 4)
+position = Vector2(-3, 4)
 shape = SubResource("CapsuleShape2D_mo1ky")
 
 [node name="DetectionRange" type="Area2D" parent="."]

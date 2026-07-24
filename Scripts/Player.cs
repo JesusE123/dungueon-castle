@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class Player : CharacterBody2D
 {
@@ -6,6 +7,8 @@ public partial class Player : CharacterBody2D
 	[Export] public float JumpVelocity = -300f;
 
 	public bool HasKey { get; set; }
+	public List<Ability> _abilities = new();
+	public int _selectedAbilityIndex;
 
 	private AnimatedSprite2D _animatedSprite;
 	private bool _lastFlipH;
@@ -13,6 +16,18 @@ public partial class Player : CharacterBody2D
 	private PackedScene _projectileScene;
 	private bool _isDead;
 	private bool _takingDamage;
+
+	public void UnlockAbility(Ability ability)
+	{
+		_abilities.Add(ability);
+		_selectedAbilityIndex = _abilities.Count - 1;
+	}
+
+	public void SelectAbility(int index)
+	{
+		if (index >= 0 && index < _abilities.Count)
+			_selectedAbilityIndex = index;
+	}
 
 	public override void _Ready()
 	{
@@ -37,6 +52,8 @@ public partial class Player : CharacterBody2D
 			camera.LimitRight = (usedRect.Position.X + usedRect.Size.X) * tileSize.X;
 			camera.LimitBottom = (usedRect.Position.Y + usedRect.Size.Y) * tileSize.Y;
 		}
+
+		_abilities.Add(ResourceLoader.Load<Ability>("res://Resources/Normal.tres"));
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -86,7 +103,7 @@ public partial class Player : CharacterBody2D
 				_animatedSprite.Play("Idle");
 		}
 
-		if (direction != 0)
+		if (!_isAttacking && direction != 0)
 			_lastFlipH = direction < 0;
 
 		_animatedSprite.FlipH = _lastFlipH;
@@ -135,7 +152,7 @@ public partial class Player : CharacterBody2D
 		GetParent().AddChild(projectile);
 		Vector2 dir = (GetGlobalMousePosition() - GlobalPosition).Normalized();
 		projectile.GlobalPosition = GlobalPosition + dir * 30 + Vector2.Up * 10;
-		projectile.SetColor(new Color(0.9f, 0.2f, 0.2f));
+		projectile.SetAbility(_abilities[_selectedAbilityIndex]);
 		projectile.SetIsFromPlayer(true);
 		projectile.Initialize(dir);
 	}

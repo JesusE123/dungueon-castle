@@ -43,6 +43,21 @@ public partial class Enemy : CharacterBody2D
 		health.Connect(Health.SignalName.HealthChanged, Callable.From((int current, int max) =>
 		{
 			healthBar.SetHealthRatio((float)current / max);
+			if (current > 0)
+			{
+				if (!_playerDetected)
+				{
+					_player = GetNodeOrNull<Player>("../Player");
+					if (_player != null)
+						_playerDetected = true;
+				}
+
+				var orig = _animatedSprite.Modulate;
+				Color flashColor = health.IsBurning ? new Color(0.05f, 0.05f, 0.05f) : new Color(2, 2, 2);
+				_animatedSprite.Modulate = flashColor;
+				var tween = CreateTween();
+				tween.TweenProperty(_animatedSprite, "modulate", orig, 0.1f);
+			}
 		}));
 	}
 

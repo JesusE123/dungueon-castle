@@ -8,6 +8,7 @@ public partial class Projectile : Area2D
 	private Texture2D _circleTexture;
 	private Color _projectileColor = Colors.Green;
 	private bool _isFromPlayer;
+	private Ability _ability;
 
 	public void SetColor(Color color)
 	{
@@ -18,6 +19,13 @@ public partial class Projectile : Area2D
 	public void SetIsFromPlayer(bool value)
 	{
 		_isFromPlayer = value;
+	}
+
+	public void SetAbility(Ability ability)
+	{
+		_ability = ability;
+		if (ability != null)
+			SetColor(ability.ProjectileColor);
 	}
 
 	public void Initialize(Vector2 direction)
@@ -44,7 +52,7 @@ public partial class Projectile : Area2D
 		GenerateTexture();
 
 		var timer = new Timer();
-		timer.WaitTime = 3.0;
+		timer.WaitTime = 1.0;
 		timer.OneShot = true;
 		AddChild(timer);
 		timer.Start();
@@ -64,7 +72,7 @@ public partial class Projectile : Area2D
 			return;
 		}
 
-		if (_isFromPlayer && body is not Enemy)
+		if (_isFromPlayer && body is not Enemy && body is not NighBoneBoss)
 			return;
 
 		if (!_isFromPlayer && body is not Player)
@@ -74,6 +82,8 @@ public partial class Projectile : Area2D
 		if (health != null)
 		{
 			health.TakeDamage(1);
+			if (_ability != null && _ability.AppliesBurn)
+				health.ApplyDamageOverTime(_ability.DamagePerTick, _ability.TickInterval, _ability.TickCount);
 			QueueFree();
 		}
 	}

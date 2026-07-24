@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dn0d81cwvf0nr"]
+
+[ext_resource type="Script" path="res://Scripts/Ability.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+AbilityName = "Normal"
+Description = "Proyectil estándar"
+ProjectileColor = Color(0.9, 0.2, 0.2, 1)
+AppliesBurn = false
+DamagePerTick = 0
+TickInterval = 0
+TickCount = 0

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://45aoirem6eld"]
+
+[ext_resource type="PackedScene" uid="uid://d28jgdivkf2ci" path="res://Scenes/MainMenu.tscn" id="1_r150o"]
+
+[node name="Main" type="Node2D"]
+
+[node name="MainMenu" parent="." instance=ExtResource("1_r150o")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 384.0
+offset_top = 236.0
+offset_right = 384.0
+offset_bottom = 236.0

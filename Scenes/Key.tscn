@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://yhamks1gyh2n" path="res://Scripts/Key.cs" id="2_og2wv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3td7"]
-size = Vector2(22, 8)
+size = Vector2(14.000011, 4.666665)
 
 [node name="Key" type="Area2D"]
 script = ExtResource("2_og2wv")
@@ -18,6 +18,6 @@ region_enabled = true
 region_rect = Rect2(176.4053, 150.58455, 14.363525, 6.9423676)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(2.5000076, -1.5)
+position = Vector2(2.5000002, -1.5)
 scale = Vector2(1.2142848, 1.5000005)
 shape = SubResource("RectangleShape2D_i3td7")

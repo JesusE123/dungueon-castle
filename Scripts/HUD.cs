@@ -3,18 +3,18 @@ using Godot;
 public partial class HUD : CanvasLayer
 {
 	private ProgressBar _healthBar;
+	private Player _player;
 
 	public override void _Ready()
 	{
 		_healthBar = GetNode<ProgressBar>("HealthBar");
 
-		var player = GetNodeOrNull<Player>("../Player");
-		if (player != null)
+		_player = GetNodeOrNull<Player>("../Player");
+		if (_player != null)
 		{
-			var health = player.GetNode<Health>("Health");
+			var health = _player.GetNode<Health>("Health");
 			health.HealthChanged += OnHealthChanged;
 			OnHealthChanged(health.CurrentHealth, health.MaxHealth);
-			GD.Print("HUD connected to Player Health");
 		}
 		else
 		{
@@ -24,7 +24,6 @@ public partial class HUD : CanvasLayer
 
 	private void OnHealthChanged(int current, int max)
 	{
-		GD.Print($"HUD OnHealthChanged called: {current}/{max}");
 		_healthBar.Value = (float)current / max;
 	}
 }

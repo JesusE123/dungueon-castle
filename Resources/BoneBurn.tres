@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bu10ic50febgp"]
+
+[ext_resource type="Script" path="res://Scripts/Ability.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+AbilityName = "Alma BoneBurn"
+Description = "Proyectil de llama negra que quema al enemigo"
+ProjectileColor = Color(0.1, 0.1, 0.1, 1)
+AppliesBurn = true
+DamagePerTick = 1
+TickInterval = 1.0
+TickCount = 3
