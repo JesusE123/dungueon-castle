@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://drcwdfoh2r04k"]
+
+[ext_resource type="Texture2D" uid="uid://sg6gm6cf5ktb" path="res://Sprites/Tiles_lava/lava_tile3.png" id="1_c0pnw"]
+[ext_resource type="Texture2D" uid="uid://bo65ldv1duf8j" path="res://Sprites/Tiles_lava/lava_tile4.png" id="2_7g3ft"]
+[ext_resource type="Script" path="res://Scripts/Lava.cs" id="3_lv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f0nqr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c0pnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7g3ft")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7u5s"]
+size = Vector2(63, 43)
+
+[node name="Lava" type="Area2D"]
+script = ExtResource("3_lv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.50000095, 3.5)
+scale = Vector2(0.828125, 0.859375)
+sprite_frames = SubResource("SpriteFrames_f0nqr")
+animation = &"idle"
+frame_progress = 0.4683124
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 9.5)
+shape = SubResource("RectangleShape2D_h7u5s")

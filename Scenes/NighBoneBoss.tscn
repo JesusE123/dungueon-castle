@@ -405,8 +405,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c68bt"]
-radius = 25.0
-height = 74.0
+radius = 17.0
+height = 58.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
 radius = 1.0
@@ -421,7 +421,7 @@ sprite_frames = SubResource("SpriteFrames_7gk7l")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(4, 23)
+position = Vector2(3, 26)
 shape = SubResource("CapsuleShape2D_c68bt")
 
 [node name="DetectionRange" type="Area2D" parent="."]

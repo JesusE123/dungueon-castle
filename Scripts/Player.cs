@@ -26,7 +26,11 @@ public partial class Player : CharacterBody2D
 	public void SelectAbility(int index)
 	{
 		if (index >= 0 && index < _abilities.Count)
+		{
 			_selectedAbilityIndex = index;
+			var gs = GetNode<GameState>("/root/GameState");
+			gs.SelectedAbilityIndex = index;
+		}
 	}
 
 	public override void _Ready()
@@ -54,6 +58,18 @@ public partial class Player : CharacterBody2D
 		}
 
 		_abilities.Add(ResourceLoader.Load<Ability>("res://Resources/Normal.tres"));
+
+		var gs = GetNode<GameState>("/root/GameState");
+		if (gs.UnlockedAbilities.Count > 0)
+		{
+			_abilities = gs.UnlockedAbilities;
+			_selectedAbilityIndex = gs.SelectedAbilityIndex;
+		}
+		else
+		{
+			gs.UnlockedAbilities = _abilities;
+			gs.SelectedAbilityIndex = 0;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)

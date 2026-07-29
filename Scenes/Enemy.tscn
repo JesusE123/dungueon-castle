@@ -214,6 +214,7 @@ shape = SubResource("CapsuleShape2D_mo1ky")
 shape = SubResource("CircleShape2D_detection")
 
 [node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(0, 4)
 target_position = Vector2(50, 0)
 
 [node name="Health" parent="." instance=ExtResource("3_dvbn")]

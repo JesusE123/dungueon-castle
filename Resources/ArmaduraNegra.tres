@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://rmaduranegra"]
+
+[ext_resource type="Script" path="res://Scripts/Ability.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+AbilityName = "Armadura Negra"
+Description = "Proyectil de armadura oscura. Reduce el daño recibido al impactar."
+ProjectileColor = Color(0.1, 0.05, 0.15, 1)
+AppliesBurn = false
+DamagePerTick = 0
+TickInterval = 1.0
+TickCount = 0

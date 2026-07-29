@@ -52,7 +52,7 @@ public partial class Projectile : Area2D
 		GenerateTexture();
 
 		var timer = new Timer();
-		timer.WaitTime = 1.0;
+		timer.WaitTime = 2.0;
 		timer.OneShot = true;
 		AddChild(timer);
 		timer.Start();
@@ -66,25 +66,24 @@ public partial class Projectile : Area2D
 
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is TileMapLayer)
+		var health = body.GetNodeOrNull<Health>("Health");
+
+		if (health == null)
 		{
-			QueueFree();
+			if (body is TileMapLayer)
+				QueueFree();
 			return;
 		}
 
-		if (_isFromPlayer && body is not Enemy && body is not NighBoneBoss)
+		if (_isFromPlayer && body is Player)
 			return;
 
 		if (!_isFromPlayer && body is not Player)
 			return;
 
-		var health = body.GetNodeOrNull<Health>("Health");
-		if (health != null)
-		{
-			health.TakeDamage(1);
-			if (_ability != null && _ability.AppliesBurn)
-				health.ApplyDamageOverTime(_ability.DamagePerTick, _ability.TickInterval, _ability.TickCount);
-			QueueFree();
-		}
+		health.TakeDamage(1);
+		if (_ability != null && _ability.AppliesBurn)
+			health.ApplyDamageOverTime(_ability.DamagePerTick, _ability.TickInterval, _ability.TickCount);
+		QueueFree();
 	}
 }

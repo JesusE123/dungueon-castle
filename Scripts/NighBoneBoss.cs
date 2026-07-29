@@ -5,6 +5,7 @@ public partial class NighBoneBoss : CharacterBody2D
 	[Export] public float Speed = 120f;
 	[Export] public float DetectionRadius = 250f;
 	[Export] public float MeleeRange = 70f;
+	[Export] public float SpecialRange = 300f;
 	[Export] public float AttackCooldown = 2f;
 	[Export] public float JumpVelocity = -350f;
 	[Export] public float ChargeSpeedMultiplier = 2f;
@@ -30,6 +31,8 @@ public partial class NighBoneBoss : CharacterBody2D
 	private Ability _boneBurnAbility;
 	private float _lastGroundY;
 	private float _floorOffset;
+	private float _specialCooldown;
+	private PackedScene _fallingSwordScene;
 
 	public override void _Ready()
 	{
@@ -49,6 +52,7 @@ public partial class NighBoneBoss : CharacterBody2D
 		_keyScene = ResourceLoader.Load<PackedScene>("res://Scenes/Key.tscn");
 		_powerPopupScene = ResourceLoader.Load<PackedScene>("res://Scenes/PowerPopup.tscn");
 		_boneBurnAbility = ResourceLoader.Load<Ability>("res://Resources/BoneBurn.tres");
+		_fallingSwordScene = ResourceLoader.Load<PackedScene>("res://Scenes/FallingSword.tscn");
 
 		var health = GetNode<Health>("Health");
 		health.Died += OnDied;
@@ -164,6 +168,9 @@ public partial class NighBoneBoss : CharacterBody2D
 		if (IsOnFloor())
 			_lastGroundY = GlobalPosition.Y + _floorOffset;
 
+		if (_specialCooldown > 0)
+			_specialCooldown -= (float)delta;
+
 		if (!_isAttacking && !_takingDamage && !_isCharging && _attackCooldownTimer <= 0 && _playerDetected && _player != null && IsInstanceValid(_player))
 		{
 			float dist = GlobalPosition.DistanceTo(_player.GlobalPosition);
@@ -171,6 +178,12 @@ public partial class NighBoneBoss : CharacterBody2D
 			{
 				_isAttacking = true;
 				_animatedSprite.Play("attack");
+			}
+			else if (dist <= SpecialRange && _specialCooldown <= 0)
+			{
+				SpawnFallingSwords();
+				_specialCooldown = 5f;
+				_attackCooldownTimer = AttackCooldown;
 			}
 		}
 	}
@@ -323,5 +336,50 @@ public partial class NighBoneBoss : CharacterBody2D
 		tween.TweenInterval(3.0);
 		tween.TweenProperty(panel, "modulate", Colors.Transparent, 0.5f);
 		tween.TweenCallback(Callable.From(panel.QueueFree));
+	}
+
+	private void SpawnFallingSwords()
+	{
+		if (_player == null || !IsInstanceValid(_player))
+			return;
+
+		var space = GetWorld2D().DirectSpaceState;
+
+		for (int i = 0; i < 2; i++)
+		{
+			float offsetX = (float)(GD.Randi() % 201 - 100);
+			float targetX = _player.GlobalPosition.X + offsetX;
+
+			var ray = PhysicsRayQueryParameters2D.Create(
+				new Vector2(targetX, -10), new Vector2(targetX, 500), 1);
+			var hit = space.IntersectRay(ray);
+			float groundY;
+			if (hit.TryGetValue("position", out var posVar))
+				groundY = posVar.AsVector2().Y;
+			else
+				groundY = _lastGroundY;
+
+			var marker = new Sprite2D();
+			var image = Image.Create(16, 16, false, Image.Format.Rgba8);
+			image.Fill(Colors.Transparent);
+			var center = new Vector2(8, 8);
+			for (int x = 0; x < 16; x++)
+				for (int y = 0; y < 16; y++)
+					if (new Vector2(x, y).DistanceSquaredTo(center) <= 49)
+						image.SetPixel(x, y, new Color(0, 0, 0, 0.6f));
+			marker.Texture = ImageTexture.CreateFromImage(image);
+			marker.Modulate = new Color(1, 1, 1, 0.8f);
+			marker.Position = new Vector2(targetX, groundY);
+			GetParent().AddChild(marker);
+
+			var tween = CreateTween();
+			tween.TweenInterval(1.0);
+			tween.TweenProperty(marker, "modulate", Colors.Transparent, 0.3f);
+			tween.TweenCallback(Callable.From(marker.QueueFree));
+
+			var sword = _fallingSwordScene.Instantiate<FallingSword>();
+			GetParent().AddChild(sword);
+			sword.GlobalPosition = new Vector2(targetX, -200);
+		}
 	}
 }

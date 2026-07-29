@@ -14,7 +14,7 @@ public partial class MainMenu : ColorRect
 
 	private void OnJugarPressed()
 	{
-		GetTree().ChangeSceneToFile("res://Scenes/Level1.tscn");
+		GetTree().ChangeSceneToFile("res://Scenes/Intro.tscn");
 	}
 
 	private void OnSalirPressed()

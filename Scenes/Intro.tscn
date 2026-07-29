@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://introscene"]
+
+[ext_resource type="Script" path="res://Scripts/Intro.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://sg6gm6cf5ktb" path="res://Sprites/Tiles_lava/lava_tile3.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bo65ldv1duf8j" path="res://Sprites/Tiles_lava/lava_tile4.png" id="3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lava_idle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[node name="Intro" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("1")
+
+[node name="LavaBg" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_lava_idle")
+animation = &"idle"
+modulate = Color(1, 1, 1, 0)
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 2
+
+[node name="StoryText" type="RichTextLabel" parent="."]
+anchors_preset = 0
+offset_left = 100.0
+offset_top = 120.0
+offset_right = 1180.0
+offset_bottom = 480.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = ""
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="."]
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 540.0
+offset_right = 1240.0
+offset_bottom = 580.0
+text = "Presiona ESPACIO o ENTER para continuar..."
+horizontal_alignment = 1
